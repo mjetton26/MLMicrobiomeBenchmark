@@ -1,0 +1,23 @@
+	Command being timed: "python DM.py -r 1 --seed 2 -cd UserDataOTU.csv -cl UserLabelOTU.csv --ae -dm 64 -m rf"
+	User time (seconds): 1575.74
+	System time (seconds): 226.20
+	Percent of CPU this job got: 1815%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:39.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 655024
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 2180081
+	Voluntary context switches: 13562379
+	Involuntary context switches: 13937216
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 6208968
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

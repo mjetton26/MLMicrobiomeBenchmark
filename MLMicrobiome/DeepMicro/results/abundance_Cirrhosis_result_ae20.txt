@@ -1,0 +1,5 @@
+AE[20]_rf,0.8279,0.766,0.75,0.7826,0.766,2026-12-09 16:50:01.694977,59.18,41.5,"{'criterion': 'entropy', 'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 100}"
+AE[20]_rf,0.6458,0.5957,0.5,0.6316,0.5581,2026-12-09 16:51:01.154570,56.11,42.36,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 100}"
+AE[20]_rf,0.8188,0.7447,0.75,0.75,0.75,2026-12-09 16:52:47.365800,102.77,81.2,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 4, 'n_estimators': 100}"
+AE[20]_rf,0.7645,0.7447,0.8333,0.7143,0.7692,2026-12-09 16:54:31.552481,100.69,42.11,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 300}"
+AE[20]_rf,0.8261,0.766,0.7083,0.8095,0.7556,2026-12-09 16:55:38.194095,63.31,42.02,"{'criterion': 'entropy', 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 100}"

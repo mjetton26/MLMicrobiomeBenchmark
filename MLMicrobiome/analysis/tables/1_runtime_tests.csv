@@ -1,0 +1,10 @@
+"dataset","tool1","tool2","p_raw","p_adj","stars"
+"Colorectal (n=490)","mikropml","DeepMicro",NA,NA,NA
+"Colorectal (n=490)","mikropml","QIIME2",NA,NA,NA
+"Colorectal (n=490)","DeepMicro","QIIME2",0.00793650793650794,0.00793650793650794,"**"
+"Cirrhosis (n=232)","mikropml","DeepMicro",0.00793650793650794,0.0238095238095238,"*"
+"Cirrhosis (n=232)","mikropml","QIIME2",0.150793650793651,0.150793650793651,"ns"
+"Cirrhosis (n=232)","DeepMicro","QIIME2",0.00793650793650794,0.0238095238095238,"*"
+"Parkinson's (n=148)","mikropml","DeepMicro",NA,NA,NA
+"Parkinson's (n=148)","mikropml","QIIME2",NA,NA,NA
+"Parkinson's (n=148)","DeepMicro","QIIME2",0.00793650793650794,0.00793650793650794,"**"

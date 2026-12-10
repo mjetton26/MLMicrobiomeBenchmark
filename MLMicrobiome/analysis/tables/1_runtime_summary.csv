@@ -1,0 +1,10 @@
+"dataset","tool","n_runs","mean","sd"
+"Colorectal (n=490)","mikropml",1,8652,NA
+"Colorectal (n=490)","DeepMicro",5,73.776,3.09099983824005
+"Colorectal (n=490)","QIIME2",5,1070.44,223.722671403682
+"Cirrhosis (n=232)","mikropml",5,217.242,5.41338341520347
+"Cirrhosis (n=232)","DeepMicro",5,57.83,3.10757944387589
+"Cirrhosis (n=232)","QIIME2",5,239.072,23.3182154119907
+"Parkinson's (n=148)","mikropml",1,2727.71,NA
+"Parkinson's (n=148)","DeepMicro",5,50.89,2.65295118688603
+"Parkinson's (n=148)","QIIME2",5,533.464,101.461544833498

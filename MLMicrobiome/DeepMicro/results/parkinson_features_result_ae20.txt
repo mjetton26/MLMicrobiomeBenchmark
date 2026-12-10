@@ -1,0 +1,5 @@
+AE[20]_rf,0.6222,0.6,0.4667,0.6364,0.5385,2026-12-07 15:33:55.990426,45.07,38.51,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 4, 'n_estimators': 100}"
+AE[20]_rf,0.6933,0.6667,0.8,0.6316,0.7059,2026-12-07 15:34:46.179842,44.68,38.32,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 4, 'n_estimators': 100}"
+AE[20]_rf,0.4711,0.4,0.4,0.4,0.4,2026-12-07 15:35:36.206518,44.47,40.07,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 700}"
+AE[20]_rf,0.4711,0.5,0.6,0.5,0.5455,2026-12-07 15:36:24.710927,42.85,38.97,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 2, 'n_estimators': 300}"
+AE[20]_rf,0.3867,0.4667,0.4667,0.4667,0.4667,2026-12-07 15:37:15.059747,44.84,39.26,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 300}"

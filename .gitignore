@@ -1,1 +1,7 @@
 MLMicrobiome/Miniconda3-latest-Linux-x86_64.sh
+MLMicrobiome/DeepMicro_git/
+
+MLMicrobiome/DeepMicro/data/marker_*
+MLMicrobiome/DeepMicro/data/*.zip
+MLMicrobiome/DeepMicro_git/
+MLMicrobiome/Miniconda3-latest-Linux-x86_64.sh

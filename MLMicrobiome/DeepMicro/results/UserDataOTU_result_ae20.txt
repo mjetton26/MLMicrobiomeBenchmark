@@ -1,0 +1,6 @@
+AE[20]_rf,0.625,0.5918,0.4565,0.5833,0.5122,2026-11-29 14:20:06.178851,653.4,629.97,"{'criterion': 'entropy', 'max_features': 'sqrt', 'min_samples_leaf': 4, 'n_estimators': 100}"
+AE[20]_rf,0.6028,0.5714,0.413,0.5588,0.475,2026-11-29 14:32:32.625068,66.79,44.29,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 100}"
+AE[20]_rf,0.5824,0.5918,0.5652,0.5652,0.5652,2026-11-29 14:33:43.750634,66.03,44.44,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 3, 'n_estimators': 100}"
+AE[20]_rf,0.6773,0.6224,0.3913,0.6667,0.4932,2026-11-29 14:34:56.884258,68.11,46.29,"{'criterion': 'gini', 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 700}"
+AE[20]_rf,0.606,0.6224,0.5652,0.6047,0.5843,2026-11-29 14:36:11.475693,69.52,44.7,"{'criterion': 'entropy', 'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 100}"
+AE[20]_rf,0.6175,0.5918,0.413,0.5938,0.4872,2026-11-29 14:37:30.136679,73.8,47.35,"{'criterion': 'entropy', 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 700}"

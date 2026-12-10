@@ -1,0 +1,23 @@
+	Command being timed: "qiime sample-classifier classify-samples --i-table colo_feature_table.qza --m-metadata-file qiime2_metadata.tsv --m-metadata-column dx --p-estimator RandomForestClassifier --p-n-estimators 500 --p-parameter-tuning --p-test-size 0.2 --p-random-state 3 --output-dir qiime2_run_seed3"
+	User time (seconds): 736.66
+	System time (seconds): 4.50
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:11.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1247856
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 948409
+	Voluntary context switches: 5095
+	Involuntary context switches: 6445
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 59216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
