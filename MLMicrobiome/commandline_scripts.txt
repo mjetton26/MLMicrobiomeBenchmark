@@ -1,0 +1,96 @@
+# Here are the bash scripts I used in my analysis
+# DeepMicro and QIIME2 were run in their own conda environments
+
+#1. Script to run Mikropml
+
+cd ~/MLMicrobiomeBenchmark/MLMicrobiome/mikropml
+mkdir -p timing results
+
+# Colorectal
+/usr/bin/time -v -o timing/otu-large_seed1.txt \
+  Rscript mikrop_run.R 1 data/otu-large.csv cancer
+
+# Cirrhosis
+/usr/bin/time -v -o timing/cirrhosis_mikropml_seed1.txt \
+  Rscript mikrop_run.R 1 data/cirrhosis_mikropml.csv cirrhosis
+
+# Parkinson's
+/usr/bin/time -v -o timing/parkinson_mikropml_seed1.txt \
+  Rscript mikrop_run.R 1 data/parkinson_mikropml.csv parkinson
+  
+#2. Script to run DeepMicro
+
+# for the autoencoder analysis I just changed the number next to --ae -dm
+
+cd ~/MLMicrobiomeBenchmark/MLMicrobiome/DeepMicro
+conda activate deep_env
+mkdir -p timing
+
+# Colorectal
+/usr/bin/time -v -o timing/deepmicro_seed1.txt \
+  python DM.py -r 1 --seed 1 -cd UserDataOTU.csv -cl UserLabelOTU.csv --ae -dm 20 -m rf
+
+# Cirrhosis (built-in dataset: one name, no labels file)
+/usr/bin/time -v -o timing/deepmicro_cirrhosis_seed1.txt \
+  python DM.py -d abundance_Cirrhosis -r 1 --seed 1 --ae -dm 20 -m rf
+
+# Parkinson's
+/usr/bin/time -v -o timing/deepmicro_parkinson_seed1.txt \
+  python DM.py -r 1 --seed 1 -cd parkinson_features.csv -cl parkinson_labels.csv --ae -dm 20 -m rf
+
+3. Script to run QIIME2
+
+bash
+cd ~/MLMicrobiomeBenchmark/MLMicrobiome/qiime2
+conda activate qiime2        # or rachis-qiime2-2026.7 if you didn't rename it
+mkdir -p timing results
+
+# Colorectal
+/usr/bin/time -v -o timing/qiime2_seed1.txt \
+  qiime sample-classifier classify-samples \
+  --i-table data/colo_feature_table.qza \
+  --m-metadata-file data/qiime2_metadata.tsv \
+  --m-metadata-column dx \
+  --p-estimator RandomForestClassifier \
+  --p-n-estimators 500 \
+  --p-parameter-tuning \
+  --p-test-size 0.2 \
+  --p-random-state 1 \
+  --output-dir results/qiime2_run_seed1
+
+# Cirrhosis
+/usr/bin/time -v -o timing/qiime2_cirrhosis_seed1.txt \
+  qiime sample-classifier classify-samples \
+  --i-table data/cirrhosis_feature_table.qza \
+  --m-metadata-file data/cirrhosis_qiime2_metadata.tsv \
+  --m-metadata-column dx \
+  --p-estimator RandomForestClassifier \
+  --p-n-estimators 500 \
+  --p-parameter-tuning \
+  --p-test-size 0.2 \
+  --p-random-state 1 \
+  --output-dir results/qiime2_cirrhosis_seed1
+
+# Parkinson's
+/usr/bin/time -v -o timing/qiime2_parkinson_seed1.txt \
+  qiime sample-classifier classify-samples \
+  --i-table data/parkinson_feature_table.qza \
+  --m-metadata-file data/parkinson_qiime2_metadata.tsv \
+  --m-metadata-column dx \
+  --p-estimator RandomForestClassifier \
+  --p-n-estimators 500 \
+  --p-parameter-tuning \
+  --p-test-size 0.2 \
+  --p-random-state 1 \
+  --output-dir results/qiime2_parkinson_seed1
+
+# Script to Export QIIME2 data (run inside qiime env)
+
+d=results/qiime2_cirrhosis_seed1
+for f in probabilities test_targets; do
+  qiime tools export --input-path $d/$f.qza --output-path $d/export_$f
+done
+
+# Script to make sure a run was successful
+
+grep -H "Elapsed\|Maximum resident\|Exit status" timing/<file>.txt
