@@ -69,41 +69,46 @@ From here, you can follow along with the steps in the R script data_prep.R, but 
 ### 2.1 mikropml
 Mikropml needs one table with one row per sample, with the first column holding the label dx and every other column holding the OTU. 
 It should look like this:
-
+```
 dx,Otu00001,Otu00002,Otu00003,Otu00004
 normal,350,0,12,5
 cancer,12,40,0,201
 normal,98,7,33,0
+```
 
 ### 2.2 DeepMicro
 DeepMicro requires two files, the first one being a features file with one row per sample and one column per OTU, with no header and no sample ID:
-
+```
 350,0,12,5
 12,40,0,201
 98,7,33,0
+```
 
 The other file should be a labels file with a 0 or 1 per line, in the same row order:
-
+```
 0
 1
 0
+```
 
 ### 2.3 QIIME2
 
 QIIME needs a file with OTUs as rows and samples as columns: 
-
+```
 #OTU ID	S1	S2	S3
 Otu00001	350	12	98
 Otu00002	0	40	7
 Otu00003	12	0	33
 Otu00004	5	201	0
+```
 
 It also requires a metadata file with sample IDs matching the columns from the first table:
-
+```
 sample-id	dx
 S1	normal
 S2	cancer
 S3	normal
+```
 
 After running the conversion in the R script, the QIIME2 table has to be turned into a .qza file through the command line
 by following these commands:
