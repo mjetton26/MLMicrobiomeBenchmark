@@ -1,101 +1,198 @@
 # MLMicrobiomeBenchmark
-A project benchmarking three ML tools for microbiome analysis
+A project benchmarking three ML tools using the random forest classifier to classify disease from microbiome data.
+The three tools are mikropml, DeepMicro, and QIIME2 q2-sample-classifier. Each tool was run on three publicly available datasets, using 5 random seeds and 80/20 test/train splits. The metrics compared were runtime, memory, precision, accuracy, and AUROC.
 
-## Getting Started 
-For the first step, we must download all three tools to be benchmarked. For this project, I chose to use mikropml, qiime2 / q2-sample-classifier, and DeepMicro. Each has a different installation process, so it can be a little tricky.
+## Repository Layout
+MLMicrobiomeBenchmark/
+├── README.md
+└── MLMicrobiome/
+    ├── Data/                  # Datasets not downloaded from the tools
+    ├── mikropml/              # data/, results/, timing/, mikrop_run.R
+    ├── DeepMicro/             # data/, results/, timing/
+    ├── qiime2/                # data/, results/, timing/
+    ├── analysis/              # figures/ and tables/ made by the R analysis
+    ├── prep_data.R            # converts the data tables from one format to the formats for other tools
+    └── analysis_simple.R      # analysis pipeline for statistics and figures
+
+## 1. Installation
+To install the tools, you need a Linux or macOS terminal; everything needed will be included in this README.
+
+### Install Miniconda (Used for DeepMicro and QIIME2)
+```
+# Linux (x86_64)
+~$ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+~$ bash Miniconda3-latest-Linux-x86_64.sh      # press Enter, type "yes" to accept, accept the default location
+~$ source ~/.bashrc                            # or close and reopen the terminal
+~$ conda --version                             # should print a version number                     # should print a version number
+```
 
 ### Installing mikropml
-Since mikropml is an R package, we can simply install it by using:
+Install R if you do not already have it, then run:
 ```
-install.packages('mikropml')
+install.packages("mikropml")
 library(mikropml)
+packageVersion("mikropml")
 ```
 
 ### Installing DeepMicro
-For the next two packages, you will need to have Miniconda installed.
-DeepMicro is a Python package that can be simply installed by copying their GitHub repository into your working directory:
+DeepMicro requires an older version of Python, so give it its own conda environment.
 ```
-~$ git clone https://github.com/minoh0201/DeepMicro
-~$ cd DeepMicro
+~$ conda create -n deep_env python=3.6 -y      
+~$ conda activate deep_env
+~$ pip install tensorflow==1.13.1 keras==2.2.4 scikit-learn==0.20.3 numpy==1.16.2 h5py==2.10.0 pandas matplotlib
+
+~$ git clone https://github.com/minoh0201/DeepMicro MLMicrobiome/DeepMicro
+~% cd MLMicrobiome/DeepMicro
+~% git checkout b0502a0
+~$ python DM.py --help   # prints a list of options
 ```
-The next couple of steps can be followed along on their GitHub page: https://github.com/minoh0201/DeepMicro 
 
 ### Installing QIIME2 / q2-sample-classifier
 QIIME2 is another Python package, but it recommends using Miniconda to install it. The steps to do that are as follows:
 ```
 ~$ conda env create \
-     --name qiime2-amplicon-2026.1 \
+     --name qiime2 \
      --file
 ~$ https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2026.1/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml
 
-~$ conda activate qiime2-amplicon-2026.1
+~$ conda activate qiime2
 ~$ qiime sample-classifier --help
 ```
 
-## Formatting Data
-The next step of the project would be to format the data for each tool. Each tool expects the input data uniquely, so we must reformat the input files based on where the input data was downloaded from. Mikropml is the simplest and requires one file containing the samples as rows and the columns with the dx label and OTU abundances. The first dataset I used came from the Mikropml GitHub, titled "otu-large.csv", so I will explain how to go from this file to the other types.
+## 2. Preparing the Data
+The three tools all want the data in three different formats. I would begin with the otu-small.csv whose path is:
+/MLMicrobiome/mikropml/data/otu-small.csv
+From here, you can follow along with the steps in the R script data_prep.R, but the data should be formatted for each tool like:
 
-DeepMicro wants two separate files in its data folder. The first one would be a CSV file where each row is the sample, and each column has the OTU abundances. The second file is the label file where each line has a 1 or 0, so for this dataset, cancer is 1 and normal is 0.
-QIIME2 requires the most work to prepare the data. QIIME wants a .qza file and a TSV file containing the metadata. First, the abundance data must be transposed so OTUs are rows and samples are columns, with sample IDs added. It is then converted to a BIOM file and imported as a .qza file. The labels go in a separate file with a sample-id column and a dx column. It is required that the sample IDs match between the two files. 
+### 2.1 mikropml
+Mikropml needs one table with one row per sample, with the first column holding the label dx and every other column holding the OTU. 
+It should look like this:
 
-The first steps of converting the file from Mikropml are done in R; the code I used is in the R script file labeled "data_prep.R". This will take you through preparing the data for DeepMicro and preparing the files for converting to a BIOM file for QIIME2. To convert to a BIOM file for use with QIIME2, I did these steps in the terminal:
-```
-biom convert \
-  -i /YOUR DIRECTORY HERE/qiime2_feature_table.tsv \
-  -o colo_feature_table.biom \
-  --table-type="OTU table" \
-  --to-hdf5
+dx,Otu00001,Otu00002,Otu00003,Otu00004
+normal,350,0,12,5
+cancer,12,40,0,201
+normal,98,7,33,0
 
-qiime tools import \
-  --input-path colo_feature_table.biom \
-  --type 'FeatureTable[Frequency]' \
-  --input-format BIOMV210Format \
-  --output-path feature_table.qza
-```
-Here is a summarized version of the workflow for converting input data formats:
-### Starting with Mikropml data:
-Starting with an OTU Table with DX labels in R:
+### 2.2 DeepMicro
+DeepMicro requires two files, the first one being a features file with one row per sample and one column per OTU, with no header and no sample ID:
 
-OTU Table -> add sample IDs -> split dx from OTU columns -> write DeepMicro features + labels -> transpose OTUs to rows and write the QIIME2 TSV + metadata -> (in terminal) biom convert -> qiime tools import to qza
+350,0,12,5
+12,40,0,201
+98,7,33,0
 
-For a simple analysis, you can use the otu-small.csv file from the MikropML GitHub, which is a smaller dataset. To use that for a short analysis, copy it to your directory and change the file path in the data_prep.R file, which has the code I used to format the data for the other two tools.
+The other file should be a labels file with a 0 or 1 per line, in the same row order:
 
-## How to Run Each Tool
-Now that our data is formatted correctly, we can run our analyses. I will be using the Random Forest Classifier with all of the tools, as I thought it would be best for analyzing microbiome data.
-### Mikropml
-The code to run an analysis with Mikropml is in the mikropml_script.R file. Again, adjust the file path to that of the otu-small.csv file and then run the file in R, or in the terminal using: Rscript mikropml/run_mikropml.R
+0
+1
+0
 
-### DeepMicro
-DeepMicro recommends doing these analyses within a separate conda environment, so make sure that conda environment is active first. DeepMicro already has a Python file within its copied repository titled DM.py. The files from the data prep step will be labeled UserDataOTU.csv and UserLabelOTU.csv; move these into DeepMicro's data subdirectory. You can then run the following code in the terminal:
+### 2.3 QIIME2
 
-```
-python DM.py \
-    -r 5 \
-    -cd UserDataOTU.csv \
-    -cl UserLabelOTU.csv \
-    --ae \
-    -dm 32 \
-    -m rf
-```
+QIIME needs a file with OTUs as rows and samples as columns: 
 
--r 5 runs 5 repetitions of the analysis. --ae -dm 32 implements the autoencoders, using shallow autoencoders and reducing the dimensions to 32 learned dimensions before random forest classification.
+#OTU ID	S1	S2	S3
+Otu00001	350	12	98
+Otu00002	0	40	7
+Otu00003	12	0	33
+Otu00004	5	201	0
 
-### QIIME2
+It also requires a metadata file with sample IDs matching the columns from the first table:
 
-Again, make sure QIIME's conda environment is active for these analyses. Following the steps in the data formatting step should leave you with the two files needed for QIIME: one called qiime2_feature_table.qza and qiime2_metadata.csv. To run QIIME2-sample-classifier, run the following code in the terminal: 
+sample-id	dx
+S1	normal
+S2	cancer
+S3	normal
+
+After running the conversion in the R script, the QIIME2 table has to be turned into a .qza file through the command line
+by following these commands:
 
 ```
-qiime sample-classifier classify-samples \
-    --i-table "qiime2_feature_table.qza" \
-    --m-metadata-file "qiime2_metadata.tsv" \
-    --m-metadata-column "$dx" \
+~$ conda activate qiime2
+~$ biom convert \
+     -i /MLMicrobiome/qiime2/data/qiime2_feature_table.tsv \
+     -o colo_feature_table.biom \
+     --table-type="OTU table" \
+     --to-hdf5
+
+~$ qiime tools import \
+     --input-path colo_feature_table.biom \
+     --type 'FeatureTable[Frequency]' \
+     --input-format BIOMV210Format \
+     --output-path feature_table.qza
+```
+
+## 3. Running each Tool
+Now that the small-otu table is in the right format, we can run our analysis. /usr/bin/time is wrapped into each run to track runtime and peak memory.
+
+### 3.1 Mikropml
+The code to run an analysis with mikropml is in the file mikrop_run.R, but different inputs can be parsed in, for example: 
+```
+~$ cd ~/MLMicrobiomeBenchmark/MLMicrobiome/mikropml
+~$ mkdir -p timing results
+
+~$ /usr/bin/time -v -o timing/otu-small.csv \
+     Rscript mikrop_run.R 1 data/otu-large.csv cancer 2> timing/colorectal_seed1.txt
+```
+
+### 3.2 DeepMicro
+The code to run the analysis is here: 
+
+```
+~$ conda activate deep_env
+~$ cd MLMicrobiome/DeepMicro
+
+~$ /usr/bin/time -v python DM.py \
+    -r 1 \
+    -cd ../DeepMicro/data/colorectal_features.csv \
+    -cl ../DeepMicro/data/colorectal_labels.csv \
+    --ae -dm 20 \
+    -m rf \
+    2> ../DeepMicro/timing/colorectal_seed1.txt
+```
+
+-r 5 runs 5 repetitions of the analysis. --ae -dm 20 implements the autoencoders, using the default autoencoders and reducing the dimensions to 20 learned dimensions before random forest classification.
+
+### 3.3 QIIME2
+The code for a QIIME2 run is as follows: 
+
+```
+~$ conda activate qiime2
+
+~$ /usr/bin/time -v qiime sample-classifier classify-samples \
+    --i-table MLMicrobiome/qiime2/data/qiime2_feature_table.qza \
+    --m-metadata-file MLMicrobiome/qiime2/data/qiime2_metadata.tsv \
+    --m-metadata-column dx \
     --p-estimator RandomForestClassifier \
     --p-n-estimators 500 \
-    --p-test-size 0.20 \
-    --p-cv 5 \
-    --p-random-state 123 \
-    --p-n-jobs 8 \
-    --output-dir "YOURPATHHERE"
+    --p-test-size 0.2 \
+    --p-random-state 1 \
+    --p-parameter-tuning \
+    --p-n-jobs 4 \
+    --output-dir MLMicrobiome/qiime2/results/colorectal_seed1 \
+    2> MLMicrobiome/qiime2/timing/colorectal_seed1.txt
+
 ```
 
-This runs the sample-classifier tool with the same parameters that we have run the rest of the tools on.
+### 3.4 Analysis and Graphs
+
+All analysis was done in R using the R script data_analysis_work.R
+
+## 4. Understanding the output
+
+### 4.1 mikropml output
+
+The output will be found in the file path /mikropml/results/<data_file_name>_seed<seed>.csv
+
+This CSV file will have one row per tested sample with sample ID, seed, true label, and predicted probability.
+
+### 4.2 DeepMicro output
+
+Outputs will be found in /DeepMicro/results/<file_name>.txt
+
+This will have one row per run, which will have the columns: accuracy, precision, recall, F1, and AUC.
+
+### 4.3 QIIME2
+
+Outputs for QIIME2 will be found in /qiime2/results/<file_name>.
+
+The two main files will be a predictions.qza file and a probabilities.qza file, which can be unpacked using the designated script in commandline_scripts.txt
