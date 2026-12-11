@@ -3,6 +3,7 @@ A project benchmarking three ML tools using the random forest classifier to clas
 The three tools are mikropml, DeepMicro, and QIIME2 q2-sample-classifier. Each tool was run on three publicly available datasets, using 5 random seeds and 80/20 test/train splits. The metrics compared were runtime, memory, precision, accuracy, and AUROC.
 
 ## Repository Layout
+```
 MLMicrobiomeBenchmark/
 ├── README.md
 └── MLMicrobiome/
@@ -13,6 +14,7 @@ MLMicrobiomeBenchmark/
     ├── analysis/              # figures/ and tables/ made by the R analysis
     ├── prep_data.R            # converts the data tables from one format to the formats for other tools
     └── analysis_simple.R      # analysis pipeline for statistics and figures
+```
 
 ## 1. Installation
 To install the tools, you need a Linux or macOS terminal; everything needed will be included in this README.
